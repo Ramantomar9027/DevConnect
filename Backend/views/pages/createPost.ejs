@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Post</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <%- include("../partials/navbar") %>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <h2>Create New Post</h2>
+
+    <form action="/api/posts" method="POST">
+      
+      <input 
+        type="text" 
+        name="title" 
+        placeholder="Enter title" 
+        required 
+      />
+
+      <textarea 
+        name="content" 
+        placeholder="Write your content here..." 
+        required
+      ></textarea>
+
+      <button type="submit">Create Post</button>
+
+    </form>
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+  </div>
+
+</body>
+</html>

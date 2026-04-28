@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <%- include("../partials/navbar") %>
+
+  <div class="container">
+
+    <h1>All Posts</h1>
+
+    <% if (posts.length === 0) { %>
+      <p>No posts yet</p>
+    <% } %>
+
+    <% posts.forEach(post => { %>
+      <div class="post">
+        
+        <h3><%= post.title %></h3>
+        <p><%= post.content %></p>
+
+        <small>
+          By <%= post.author.name %> (<%= post.author.email %>)
+        </small>
+
+        <% if (post.author._id.toString() === userId) { %>
+          <br><br>
+
+          <!-- DELETE -->
+          <form action="/api/posts/delete/<%= post._id %>" method="POST">
+            <button type="submit">Delete</button>
+          </form>
+
+          <!-- EDIT -->
+          <a href="/edit-post/<%= post._id %>" class="edit-link">Edit</a>
+
+        <% } %>
+
+      </div>
+    <% }) %>
+
+  </div>
+
+</body>
+</html>
